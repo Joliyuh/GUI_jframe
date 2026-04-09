@@ -4,11 +4,15 @@
  */
 package com.mycompany.castanedagui;
 
-/**
- *
- * @author ADMIN
- */
+
+import javax.swing.JOptionPane;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+
 public class LOGIN extends javax.swing.JFrame {
+    
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LOGIN.class.getName());
 
@@ -73,8 +77,8 @@ public class LOGIN extends javax.swing.JFrame {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addComponent(jLabel1)
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         jPanel2.add(jPanel3);
@@ -82,9 +86,9 @@ public class LOGIN extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Serif", 1, 28)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 102, 102));
-        jLabel2.setText("REGISTER");
+        jLabel2.setText("LOGIN");
         jPanel2.add(jLabel2);
-        jLabel2.setBounds(180, 140, 150, 30);
+        jLabel2.setBounds(200, 140, 93, 30);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 102, 102));
@@ -123,24 +127,26 @@ public class LOGIN extends javax.swing.JFrame {
         jButton1.setBackground(new java.awt.Color(0, 102, 102));
         jButton1.setFont(new java.awt.Font("Serif", 1, 14)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("REGISTER");
+        jButton1.setText("LOGIN");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel2.add(jButton1);
         jButton1.setBounds(350, 330, 110, 30);
         jPanel2.add(jPasswordField1);
         jPasswordField1.setBounds(40, 290, 420, 22);
 
         jButton2.setBackground(new java.awt.Color(0, 102, 102));
-        jButton2.setFont(new java.awt.Font("Serif", 1, 12)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Serif", 1, 10)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("LOGIN");
+        jButton2.setText("REGISTER");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel2.add(jButton2);
-        jButton2.setBounds(310, 400, 72, 20);
+        jButton2.setBounds(290, 410, 80, 20);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
-        jLabel5.setText("Already have an account?");
+        jLabel5.setForeground(new java.awt.Color(0, 102, 102));
+        jLabel5.setText("Don't have an account?");
         jPanel2.add(jLabel5);
-        jLabel5.setBounds(140, 400, 180, 20);
+        jLabel5.setBounds(120, 410, 180, 20);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -150,7 +156,9 @@ public class LOGIN extends javax.swing.JFrame {
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jPanel2.getAccessibleContext().setAccessibleName("Login");
@@ -178,6 +186,39 @@ public class LOGIN extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+
+        Connection conn = connectionDB.getConnection();
+        
+        try {
+            String sql = "SELECT * FROM User WHERE username=? AND password=?";
+            PreparedStatement pst = conn.prepareStatement(sql);
+  
+        
+        String user = jTextField1.getText();
+        String pass = jPasswordField1.getPassword();
+        
+        pst.setString(1, user);
+        pst.setString(2, pass);
+    ResultSet rs= pst.executeQuery();
+    
+    if (rs.next()) {
+        
+        int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to login?");
+        
+        if (confirm == JOptionPane.YES_OPTION) {
+            dashboard.setVisible(true);
+            dispose();
+                      
+    } else {
+            JOptionPane.shoeMessageDialog(null, "Incorrect Credentials!");
+        }
+        
+        } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+                }
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
