@@ -136,12 +136,13 @@ public class LOGIN extends javax.swing.JFrame {
         jButton2.setText("REGISTER");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel2.add(jButton2);
-        jButton2.setBounds(290, 400, 80, 20);
+        jButton2.setBounds(290, 410, 80, 20);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 102, 102));
         jLabel5.setText("Don't have an account?");
         jPanel2.add(jLabel5);
-        jLabel5.setBounds(120, 400, 180, 20);
+        jLabel5.setBounds(120, 410, 180, 20);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
