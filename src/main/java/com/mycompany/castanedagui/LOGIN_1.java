@@ -5,15 +5,14 @@
 package com.mycompany.castanedagui;
 
 
+
 import javax.swing.JOptionPane;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-
 public class LOGIN extends javax.swing.JFrame {
-    
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LOGIN.class.getName());
 
     /**
@@ -190,41 +189,38 @@ public class LOGIN extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
 
         Connection conn = connectionDB.getConnection();
-        
+
         try {
             String sql = "SELECT * FROM User WHERE username=? AND password=?";
             PreparedStatement pst = conn.prepareStatement(sql);
-  
-        
-        String user = jTextField1.getText();
-        String pass = jPasswordField1.getPassword();
-        
-        pst.setString(1, user);
-        pst.setString(2, pass);
-    ResultSet rs= pst.executeQuery();
-    
-    if (rs.next()) {
-        
-        int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to login?");
-        
-        if (confirm == JOptionPane.YES_OPTION) {
-            dashboard.setVisible(true);
-            dispose();
-                      
-    } else {
-            JOptionPane.shoeMessageDialog(null, "Incorrect Credentials!");
-        }
-        
-        } catch (Exception e) {
+
+            String user = jTextField1.getText();
+            String pass = jPasswordField1.getPassword();
+
+            pst.setString(1, user);
+            pst.setString(2, pass);
+            ResultSet rs = pst.executeQuery();
+
+            if (rs.next()) {
+
+                int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to login?");
+
+                if (confirm == JOptionPane.YES_OPTION) {
+                    dashboard.setVisible(true);
+                    dispose();
+
+                } else {
+                    JOptionPane.shoeMessageDialog(null, "Incorrect Credentials!");
+                }
+
+            }catch (Exception e) {
                 JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
                 }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
-     * @param args the command line arguments
-     */
-    
-
+         * @param args the command line arguments
+         */
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;

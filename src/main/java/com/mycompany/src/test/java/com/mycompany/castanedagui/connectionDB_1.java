@@ -6,17 +6,17 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 
-public class connectionDB {
+public class connectionDB_1 {
     
     private static final String URL = "jdbc:mysql://localhost:3306/castanedagui";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final String user = "root";
+    private static final String password = "";
     
     public static Connection getConnection() {
         Connection conn = null;
         
         try {
-            conn = DriverManager.getConnection(URL,USER,PASSWORD);
+            conn = DriverManager.getConnection(URL,user,password);
             System.out.println("Database Connected Successfully!");
             
         } catch (SQLException e) {
@@ -27,6 +27,6 @@ public class connectionDB {
         return conn;
         
     }
-    
+
 }
 

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package com.mycompany.castanedagui;
+   package com.mycompany.castanedagui;
 
 
 import javax.swing.JOptionPane;
@@ -10,6 +10,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
+  
+    
+    
 
 public class LOGIN extends javax.swing.JFrame {
     
@@ -22,6 +25,7 @@ public class LOGIN extends javax.swing.JFrame {
     public LOGIN() {
         initComponents();
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -184,40 +188,47 @@ public class LOGIN extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+                                             
+    new REGISTER().setVisible(true);
+    this.dispose();
+
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
 
-        Connection conn = connectionDB.getConnection();
-        
-        try {
-            String sql = "SELECT * FROM User WHERE username=? AND password=?";
-            PreparedStatement pst = conn.prepareStatement(sql);
-  
-        
+       
+
+    Connection conn = connectionDB_1.getConnection();
+
+    try {
+        String sql = "SELECT * FROM user WHERE username=? AND password=?";
+        PreparedStatement pst = conn.prepareStatement(sql);
+
         String user = jTextField1.getText();
-        String pass = jPasswordField1.getPassword();
-        
+        String pass = new String(jPasswordField1.getPassword());
+
         pst.setString(1, user);
         pst.setString(2, pass);
-    ResultSet rs= pst.executeQuery();
-    
-    if (rs.next()) {
-        
-        int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to login?");
-        
-        if (confirm == JOptionPane.YES_OPTION) {
-            dashboard.setVisible(true);
-            dispose();
-                      
-    } else {
-            JOptionPane.shoeMessageDialog(null, "Incorrect Credentials!");
+
+        ResultSet rs = pst.executeQuery();
+
+        if (rs.next()) {
+
+            int confirm = JOptionPane.showConfirmDialog(this, "Login successful. Continue?");
+
+            if (confirm == JOptionPane.YES_OPTION) {
+                new DASHBOARD().setVisible(true);
+                this.dispose();
+            }
+
+        } else {
+            JOptionPane.showMessageDialog(this, "Incorrect Credentials!");
         }
-        
-        } catch (Exception e) {
-                JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
-                }
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+    }
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -240,4 +251,12 @@ public class LOGIN extends javax.swing.JFrame {
     private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
+
+    public static void main(String args[]) {
+        System.out.println("RUNNING...");
+        java.awt.EventQueue.invokeLater(() -> new LOGIN().setVisible(true));
+        
+    }
 }
+
+
